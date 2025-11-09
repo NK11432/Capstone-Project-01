@@ -1,0 +1,50 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #111;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #004080;
+  color: #fff;
+  padding: 1em;
+  text-align: center;
+}
+
+main {
+  padding: 1em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  justify-content: center;
+}
+
+.card {
+  background-color: #f0f0f0;
+  padding: 1em;
+  border-radius: 6px;
+  width: 300px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #004080;
+}
+
+footer {
+  text-align: center;
+  padding: 1em;
+  background-color: #eee;
+  font-size: 0.9em;
+}
+
+/* Accessibility Enhancements */
+a, button {
+  outline: 2px solid transparent;
+}
+
+a:focus, button:focus {
+  outline: 2px solid #ffcc00;
+}

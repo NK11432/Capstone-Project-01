@@ -1,0 +1,20 @@
+{
+  "name": "internet-usage-dashboard",
+  "version": "1.0.0",
+  "description": "Lightweight internet monitoring dashboard for rural students",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "dashboard",
+    "internet",
+    "monitoring",
+    "bandwidth",
+    "rural",
+    "education"
+  ],
+  "author": "Capstone Project",
+  "license": "MIT"
+}

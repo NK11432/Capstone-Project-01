@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-result {
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      background: white;
+      border-left: 4px solid #004080;
+    }
+    .pass { border-left-color: green; }
+    .fail { border-left-color: red; }
+    h1 { color: #004080; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard Functionality Test</h1>
+  <div id="test-results"></div>
+
+  <script>
+    const results = [];
+    
+    // Test 1: Check if simulateBandwidth function exists
+    function test1() {
+      const script = document.createElement('script');
+      script.src = 'script.js';
+      document.head.appendChild(script);
+      
+      setTimeout(() => {
+        if (typeof simulateBandwidth === 'function') {
+          results.push({ name: 'simulateBandwidth function exists', pass: true });
+        } else {
+          results.push({ name: 'simulateBandwidth function exists', pass: false });
+        }
+        
+        // Test 2: Check if DOM elements would be found
+        const mockHTML = `
+          <span id="download">--</span>
+          <span id="upload">--</span>
+          <p id="status">Checking...</p>
+        `;
+        document.body.insertAdjacentHTML('beforeend', mockHTML);
+        
+        // Test 3: Run simulation
+        try {
+          simulateBandwidth();
+          const download = document.getElementById('download').textContent;
+          const upload = document.getElementById('upload').textContent;
+          
+          if (download !== '--' && upload !== '--') {
+            results.push({ name: 'Bandwidth values update correctly', pass: true });
+          } else {
+            results.push({ name: 'Bandwidth values update correctly', pass: false });
+          }
+          
+          // Test 4: Check status logic
+          const status = document.getElementById('status').textContent;
+          if (status === 'Stable Connection' || status === 'Unstable or Slow Connection') {
+            results.push({ name: 'Connection status updates correctly', pass: true });
+          } else {
+            results.push({ name: 'Connection status updates correctly', pass: false });
+          }
+        } catch (e) {
+          results.push({ name: 'Simulation runs without errors', pass: false, error: e.message });
+        }
+        
+        displayResults();
+      }, 100);
+    }
+    
+    function displayResults() {
+      const container = document.getElementById('test-results');
+      results.forEach(result => {
+        const div = document.createElement('div');
+        div.className = `test-result ${result.pass ? 'pass' : 'fail'}`;
+        div.innerHTML = `
+          <strong>${result.pass ? '✓' : '✗'} ${result.name}</strong>
+          ${result.error ? `<br><small>Error: ${result.error}</small>` : ''}
+        `;
+        container.appendChild(div);
+      });
+      
+      const summary = document.createElement('div');
+      summary.className = 'test-result';
+      const passed = results.filter(r => r.pass).length;
+      summary.innerHTML = `<strong>Summary: ${passed}/${results.length} tests passed</strong>`;
+      container.appendChild(summary);
+    }
+    
+    test1();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Internet Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Internet Usage Dashboard</h1>
+    <p>Designed for Rural Students | Lightweight + Secure</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Current Bandwidth</h2>
+      <p><strong>Download:</strong> <span id="download">--</span> Mbps</p>
+      <p><strong>Upload:</strong> <span id="upload">--</span> Mbps</p>
+    </section>
+    <section class="card">
+      <h2>Connection Status</h2>
+      <p id="status">Checking...</p>
+    </section>
+    <section class="card">
+      <h2>Daily Usage (Simulated)</h2>
+      <ul id="usage-list" aria-label="Daily Usage List">
+        <li>Monday: 500 MB</li>
+        <li>Tuesday: 620 MB</li>
+        <li>Wednesday: 420 MB</li>
+        <li>Thursday: 800 MB</li>
+        <li>Friday: 1.1 GB</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Prototype – Capstone Project © 2025</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
